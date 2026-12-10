@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { Header } from "@/components/header";
-import { BRAND } from "@/lib/labels";
+
+const title = "Rumor Simulator";
 
 export const metadata: Metadata = {
-  title: BRAND,
+  title,
   description: "AI-powered information propagation and distortion simulator for media literacy education.",
+  openGraph: { title },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

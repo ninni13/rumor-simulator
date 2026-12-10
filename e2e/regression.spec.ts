@@ -29,11 +29,22 @@ const test = base.extend<{ checkBrowser: void; expectedAnalysis502: boolean; exp
   }, { auto: true }],
 });
 
+test("uses the same tab and Open Graph title across pages and locales", async ({ page }) => {
+  for (const path of ["/", "/simulator", "/compare"]) {
+    await page.goto(path);
+    for (const toggle of ["Switch to English", "切換至繁體中文"]) {
+      await expect(page).toHaveTitle("Rumor Simulator");
+      await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Rumor Simulator");
+      await page.getByRole("button", { name: toggle }).click();
+    }
+  }
+});
+
 test("network shows edge and node samples, localized details, and one terminal list per column", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   const document = await page.goto("/");
   expect(await document?.text()).not.toContain("data-feedly-mini");
-  await expect(page).toHaveTitle("Rumor Simulator｜以訛傳訛");
+  await expect(page).toHaveTitle("Rumor Simulator");
   await page.getByRole("link", { name: "DEMO" }).click();
   await page.getByRole("combobox", { name: "選擇資料" }).selectOption("demo-network");
   const canvas = page.locator(".canvas");
