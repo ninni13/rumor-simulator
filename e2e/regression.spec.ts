@@ -406,11 +406,13 @@ test("navbar links are centered in both languages from mobile to desktop", async
   for (const width of [320, 375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const locale of ["zh-Hant", "en"]) {
+      const brandLink = banner.getByRole("link", { name: "Rumor Simulator", exact: true });
+      await expect(brandLink).toHaveText("Rumor Simulator");
       const headerBox = await banner.boundingBox();
       const navBox = await nav.boundingBox();
       expect(headerBox && navBox).toBeTruthy();
       expect(Math.abs(navBox!.x + navBox!.width / 2 - headerBox!.x - headerBox!.width / 2)).toBeLessThan(1);
-      const [brand, localeButton] = await Promise.all([banner.getByRole("link").first().boundingBox(), banner.getByRole("button").boundingBox()]);
+      const [brand, localeButton] = await Promise.all([brandLink.boundingBox(), banner.getByRole("button").boundingBox()]);
       expect(brand!.x + brand!.width).toBeLessThanOrEqual(navBox!.x);
       expect(localeButton!.x).toBeGreaterThanOrEqual(navBox!.x + navBox!.width);
       await banner.getByRole("button").click();

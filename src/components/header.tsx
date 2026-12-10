@@ -4,9 +4,10 @@ import Link from "next/link";
 import { Languages, MessageCircleMore } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { BRAND } from "@/lib/labels";
 import { useApp } from "./providers";
 import { Button } from "./ui";
+
+const brandName = "Rumor Simulator";
 
 export function Header() {
   const pathname = usePathname();
@@ -14,7 +15,7 @@ export function Header() {
   const zh = locale === "zh-TW";
   useEffect(() => { document.documentElement.lang = zh ? "zh-Hant" : "en"; }, [zh]);
   return <header className="site-header">
-    <Link href="/" className="brand" aria-label={BRAND}><span className="brand-mark"><MessageCircleMore size={21} /></span><span className="brand-name">{BRAND}</span></Link>
+    <Link href="/" className="brand" aria-label={brandName}><span className="brand-mark"><MessageCircleMore size={21} /></span><span className="brand-name">{brandName}</span></Link>
     <nav aria-label={zh ? "主要導覽" : "Main navigation"}>
       <Link className={pathname === "/" ? "active" : ""} href="/">{zh ? "首頁" : "Home"}</Link>
       <Link className={pathname === "/simulator" ? "active" : ""} href="/simulator">{zh ? "模擬工作區" : "Simulator"}</Link>
