@@ -132,10 +132,11 @@ Groq 上游 HTTP 400 `json_validate_failed` 會使用同一份嚴格 Schema，�
 
 ### 原始碼與部署
 
-- GitHub 目標為 `ninni13/rumor-simulator`，私人 repository。
+- 原始碼位於私人 [GitHub repository](https://github.com/ninni13/rumor-simulator)，`main` 已連結 Vercel。
 - 發布前本機驗收通過 117 項 Vitest、10 項 Chrome E2E、2 項實際 q8 embedding 測試、Lint、TypeScript 與 Production Build。
-- Production 網址待部署確認。
-- Vercel 請使用 Hobby 專案，首頁連結透過 `NEXT_PUBLIC_GITHUB_URL` 設定。供應商金鑰由使用者在瀏覽器提供。
+- 正式網址為 [Rumor Simulator](https://rumor-simulator.vercel.app)。未登入可開啟首頁、Demo 與比較頁。
+- Production 使用 Vercel Hobby，首頁 GitHub 連結透過 `NEXT_PUBLIC_GITHUB_URL` 設定。供應商金鑰由使用者在瀏覽器提供。
+- 正式站 Chrome 驗收通過三組免金鑰 Demo、重播、兩欄比較與雙語切換。實際下載 q8 embedding 權重並得到 1.000。BYOK 四個前端階段使用 mock，正式路由以不支援的模型驗證拒絕、去敏感及 `no-store`。未在正式站送出付費 API 呼叫。
 - 預錄 Demo 資料位於 `src/lib/demo-data.ts`，Prompt 與驗收紀錄見 `AI_USAGE.md`。
 
 ## 文件

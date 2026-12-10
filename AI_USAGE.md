@@ -200,3 +200,7 @@
 發布來源掃描排除環境檔、依賴、建置輸出、測試產物及 TypeScript 快取。歷史事件的個別上游 Request ID 留在原始對話。正式站的驗收與授權狀態另見 README。
 
 發布前重新執行 117 項 Vitest、10 項 Chrome mock E2E、2 項實際 q8 embedding 測試、Lint、TypeScript 與 Production Build，均通過。
+
+正式發布從 GitHub `main` 建置。首個完成正式站驗收的程式版本為 `019494cca9c8b859a3a49d5a20a4e83d4f698b24`。公開 Production 網域為 https://rumor-simulator.vercel.app，GitHub repository 保持私人。
+
+Chrome 從公開網域開啟首頁與比較頁、切換中英文、重播免金鑰 Demo，並以 mock 轉述在瀏覽器下載真實 `Xenova/multilingual-e5-small` q8 模型，得到 1.000。正式 `/api/generate` 拒絕超出允許清單的模型並回傳 HTTP 400、`Cache-Control: no-store` 及去敏感錯誤，請求在呼叫供應商前被拒絕。前端的驗證、轉述、事實擷取及分析使用本機攔截的 mock 回應。正式站未使用使用者金鑰。

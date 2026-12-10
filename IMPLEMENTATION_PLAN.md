@@ -33,3 +33,5 @@
 ## 2026-12-10 發布驗收範圍
 
 使用者已驗收 Groq、Gemini 與 OpenAI。Anthropic 的供應商帳務問題列為已知限制，保留選項並待帳務恢復後驗收，依本輪決議不阻擋發布。正式站驗收包含首頁、Demo、比較、語言切換、瀏覽器 embedding 與 BYOK 請求路徑。正式站的真實 Live 呼叫由使用者自行授權操作。
+
+正式站已驗收 https://rumor-simulator.vercel.app 的頁面、Demo、比較、中英文切換及實際 q8 embedding。BYOK 的正式 HTTP 路由及前端各階段分別以拒絕條件與 mock 驗證。正式站的一次授權真實 Live 仍由使用者操作。
