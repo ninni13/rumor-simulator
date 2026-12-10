@@ -13,9 +13,17 @@ export default function Home() {
   return <main className="page">
     <section className="hero">
       <div className="hero-copy">
-        <span className="badge">{zh ? "媒體識讀 × 生成式 AI" : "MEDIA LITERACY × GENERATIVE AI"}</span>
-        <h1 aria-label={BRAND}>{zh ? <>以訛<br /><span>傳訛</span></> : <>Rumor<br /><span>Simulator</span></>}</h1>
-        <p>{zh ? "觀察同一則訊息經過不同性格與傳播結構後，如何被保留、簡化或扭曲。這是教育模擬，不是事實查核，也不代表真實人類行為。" : "Watch one message change across personalities and propagation structures. This is an educational simulation—not fact checking or a validated model of human behavior."}</p>
+        <span className="badge">{zh ? "多代理人 × 生成式 AI" : "MULTI-AGENT × GENERATIVE AI"}</span>
+        <h1 className={zh ? "hero-title-zh" : undefined} aria-label={BRAND}>
+          {zh ? <>以訛<span>傳訛</span></> : <>Rumor<br /><span>Simulator</span></>}
+        </h1>
+        {zh && <p className="hero-subtitle eyebrow" lang="en">RUMOR SIMULATOR</p>}
+        <p className="hero-intro">{zh
+          ? "當同一則訊息經過不同角色與傳播路徑，會變成什麼樣子？透過生成式 AI，探索訊息如何被保留、簡化或扭曲。"
+          : "How does the same message change as it passes through different roles and paths? Use generative AI to explore how a message can be preserved, simplified, or distorted."}</p>
+        <p className="hero-disclaimer muted">{zh
+          ? "這是教育模擬，並非事實查核，也不代表真實人類行為。"
+          : "For educational simulation only. The results do not verify facts or represent real human behavior."}</p>
         <div className="hero-actions">
           <Link className="brutal-button" href="/simulator?mode=live"><Radio size={18} /> LIVE <ArrowRight size={17} /></Link>
           <Link className="brutal-button yellow" href="/simulator?mode=demo"><Play size={18} /> DEMO</Link>

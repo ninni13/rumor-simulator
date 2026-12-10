@@ -204,3 +204,7 @@
 正式發布從 GitHub `main` 建置。首個完成正式站驗收的程式版本為 `019494cca9c8b859a3a49d5a20a4e83d4f698b24`。公開 Production 網域為 https://rumor-simulator.vercel.app，GitHub repository 保持私人。
 
 Chrome 從公開網域開啟首頁與比較頁、切換中英文、重播免金鑰 Demo，並以 mock 轉述在瀏覽器下載真實 `Xenova/multilingual-e5-small` q8 模型，得到 1.000。正式 `/api/generate` 拒絕超出允許清單的模型並回傳 HTTP 400、`Cache-Control: no-store` 及去敏感錯誤，請求在呼叫供應商前被拒絕。前端的驗證、轉述、事實擷取及分析使用本機攔截的 mock 回應。正式站未使用使用者金鑰。
+
+## 2026-12-10 首頁 Hero 排版
+
+依使用者提供的中文文案更新首頁，並同步英文徽章與介紹。中文主標題維持墨黑與珊瑚描邊陰影，加入 RUMOR SIMULATOR 副標題，教育模擬聲明獨立呈現。Chrome 在 320px 發現原有插圖的最小欄寬會讓 Hero 溢出，修正後以標題兩段文字的實際渲染位置驗證 320、375、768、1024、1440px 都維持單行，並覆蓋中英文切換。此輪未改動生成流程、計分、模型設定或其他頁面功能。

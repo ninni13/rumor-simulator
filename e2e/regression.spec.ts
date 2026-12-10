@@ -342,6 +342,47 @@ test("mock Live runs stay in memory, compare distinct settings, and handle zero 
 });
 });
 
+test("home hero keeps the Chinese title on one line and presents localized supporting copy", async ({ page }) => {
+  await page.goto("/");
+  const hero = page.locator(".hero");
+  const title = hero.getByRole("heading", { level: 1 });
+  await expect(hero.getByText("多代理人 × 生成式 AI", { exact: true })).toBeVisible();
+  await expect(hero.locator(".hero-subtitle")).toHaveText("RUMOR SIMULATOR");
+  await expect(hero.locator(".hero-intro")).toHaveText("當同一則訊息經過不同角色與傳播路徑，會變成什麼樣子？透過生成式 AI，探索訊息如何被保留、簡化或扭曲。");
+  await expect(hero.locator(".hero-disclaimer")).toHaveText("這是教育模擬，並非事實查核，也不代表真實人類行為。");
+  await expect(title).toHaveCSS("color", "rgb(41, 41, 35)");
+  await expect(title.locator("span")).toHaveCSS("color", "rgb(231, 121, 101)");
+  await expect(title.locator("span")).toHaveCSS("-webkit-text-stroke-width", "2px");
+  await expect(title.locator("span")).toHaveCSS("text-shadow", "rgb(242, 203, 114) 4px 4px 0px");
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 375, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const bounds = await title.evaluate((heading) => {
+      const first = document.createRange();
+      first.selectNodeContents(heading.firstChild!);
+      const last = document.createRange();
+      last.selectNodeContents(heading.querySelector("span")!);
+      const ink = first.getBoundingClientRect();
+      const coral = last.getBoundingClientRect();
+      return { firstTop: ink.top, lastTop: coral.top, left: ink.left, right: coral.right };
+    });
+    expect(Math.abs(bounds.firstTop - bounds.lastTop)).toBeLessThan(1);
+    expect(bounds.left).toBeGreaterThanOrEqual(0);
+    expect(bounds.right + 5).toBeLessThanOrEqual(width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+  await page.getByRole("button", { name: "Switch to English" }).click();
+  await expect(hero.getByText("MULTI-AGENT × GENERATIVE AI", { exact: true })).toBeVisible();
+  await expect(hero.locator(".hero-subtitle")).toHaveCount(0);
+  await expect(hero.locator(".hero-intro")).toContainText("different roles and paths");
+  await expect(hero.locator(".hero-disclaimer")).toContainText("do not verify facts or represent real human behavior");
+  await page.setViewportSize({ width: 320, height: 900 });
+  await expect(title).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.getByRole("button", { name: "切換至繁體中文" }).click();
+  await expect(hero.locator(".hero-subtitle")).toBeVisible();
+});
+
 test("navbar links are centered in both languages from mobile to desktop", async ({ page }) => {
   await page.goto("/");
   const banner = page.getByRole("banner");
