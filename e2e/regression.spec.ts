@@ -360,7 +360,10 @@ test("home hero keeps the Chinese title on one line and presents localized suppo
   await expect(hero.getByText("多代理人 × 生成式 AI", { exact: true })).toBeVisible();
   await expect(hero.locator(".hero-subtitle")).toHaveText("RUMOR SIMULATOR");
   await expect(hero.locator(".hero-intro")).toHaveText("當同一則訊息經過不同角色與傳播路徑，會變成什麼樣子？透過生成式 AI，探索訊息如何被保留、簡化或扭曲。");
-  await expect(hero.locator(".hero-disclaimer")).toHaveText("這是教育模擬，並非事實查核，也不代表真實人類行為。");
+  const footer = page.getByRole("contentinfo");
+  const disclaimerZh = "這是教育模擬，並非事實查核，也不代表真實人類行為。";
+  await expect(footer).toHaveText(disclaimerZh);
+  await expect(page.getByText(disclaimerZh, { exact: true })).toHaveCount(1);
   await expect(title).toHaveCSS("color", "rgb(41, 41, 35)");
   await expect(title.locator("span")).toHaveCSS("color", "rgb(231, 121, 101)");
   await expect(title.locator("span")).toHaveCSS("-webkit-text-stroke-width", "2px");
@@ -386,7 +389,9 @@ test("home hero keeps the Chinese title on one line and presents localized suppo
   await expect(hero.getByText("MULTI-AGENT × GENERATIVE AI", { exact: true })).toBeVisible();
   await expect(hero.locator(".hero-subtitle")).toHaveCount(0);
   await expect(hero.locator(".hero-intro")).toContainText("different roles and paths");
-  await expect(hero.locator(".hero-disclaimer")).toContainText("do not verify facts or represent real human behavior");
+  const disclaimerEn = "For educational simulation only. The results do not verify facts or represent real human behavior.";
+  await expect(footer).toHaveText(disclaimerEn);
+  await expect(page.getByText(disclaimerEn, { exact: true })).toHaveCount(1);
   await page.setViewportSize({ width: 320, height: 900 });
   await expect(title).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);

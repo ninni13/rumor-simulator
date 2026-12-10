@@ -10,7 +10,7 @@ export default function Home() {
   const { locale } = useApp();
   const zh = locale === "zh-TW";
   const githubUrl = process.env.NEXT_PUBLIC_GITHUB_URL;
-  return <main className="page">
+  return <><main className="page">
     <section className="hero">
       <div className="hero-copy">
         <span className="badge">{zh ? "多代理人 × 生成式 AI" : "MULTI-AGENT × GENERATIVE AI"}</span>
@@ -21,9 +21,6 @@ export default function Home() {
         <p className="hero-intro">{zh
           ? "當同一則訊息經過不同角色與傳播路徑，會變成什麼樣子？透過生成式 AI，探索訊息如何被保留、簡化或扭曲。"
           : "How does the same message change as it passes through different roles and paths? Use generative AI to explore how a message can be preserved, simplified, or distorted."}</p>
-        <p className="hero-disclaimer muted">{zh
-          ? "這是教育模擬，並非事實查核，也不代表真實人類行為。"
-          : "For educational simulation only. The results do not verify facts or represent real human behavior."}</p>
         <div className="hero-actions">
           <Link className="brutal-button" href="/simulator?mode=live"><Radio size={18} /> LIVE <ArrowRight size={17} /></Link>
           <Link className="brutal-button yellow" href="/simulator?mode=demo"><Play size={18} /> DEMO</Link>
@@ -46,5 +43,9 @@ export default function Home() {
         ].map(([number, title, copy]) => <Card className="feature" key={number}><div className="number">{number}</div><h3>{title}</h3><p>{copy}</p></Card>)}
       </div>
     </section>
-  </main>;
+  </main><footer className="home-footer muted">
+    <p>{zh
+      ? "這是教育模擬，並非事實查核，也不代表真實人類行為。"
+      : "For educational simulation only. The results do not verify facts or represent real human behavior."}</p>
+  </footer></>;
 }

@@ -56,7 +56,6 @@ button, a, input, select, textarea { outline-offset: 3px; }
 .hero h1 span { color: var(--coral); -webkit-text-stroke: 2px var(--ink); text-shadow: 4px 4px 0 var(--yellow); }
 .hero-subtitle { margin-bottom: 16px; }
 .hero-intro { font-size: 18px; max-width: 650px; line-height: 1.7; }
-.hero-disclaimer { font-size: 14px; line-height: 1.55; margin-top: 10px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 .hero-actions a { min-width: 150px; }
 .comic { min-height: 380px; padding: 25px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; background: var(--sage); }
@@ -70,6 +69,7 @@ button, a, input, select, textarea { outline-offset: 3px; }
 .face::before { left: 28px; }.face::after { right: 28px; }
 .mouth { position: absolute; width: 38px; height: 15px; border-bottom: 3px solid var(--ink); border-radius: 50%; left: 31px; top: 62px; }
 .home-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 35px; }
+.home-footer { width: min(1400px, 94vw); margin: 0 auto; padding: 16px 0 24px; border-top: 2px solid var(--ink); font-size: 14px; line-height: 1.55; }
 .feature { padding: 23px; }.feature .number { font-size: 46px; font-weight: 900; color: var(--coral); }.feature h3 { margin: 6px 0; }.feature p { line-height: 1.55; }
 
 .workspace-page { width: min(1580px, 98vw); margin: 0 auto; padding: 18px 0 55px; }
